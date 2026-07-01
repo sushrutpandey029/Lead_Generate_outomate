@@ -1,0 +1,192 @@
+<!-- Lead Header -->
+<div class="card">
+  <div class="lead-header">
+    <div>
+      <h2>{{lead.companyName}}</h2>
+      <a href="{{lead.companyUrl}}" target="_blank" class="url-link">🌐 {{lead.companyUrl}}</a>
+      <div class="lead-meta">
+        <span class="status-badge status-{{lead.status}}">{{lead.status}}</span>
+        {{#if lead.industry}}<span class="badge badge-neutral">{{lead.industry}}</span>{{/if}}
+        {{#if lead.area}}<span class="badge badge-neutral">📍 {{lead.area}}</span>{{/if}}
+        {{#if lead.companySize}}<span class="badge badge-neutral">{{lead.companySize}}</span>{{/if}}
+      </div>
+    </div>
+    <div class="lead-actions">
+      <form action="/leads/{{lead.id}}/audit" method="POST" style="display:inline">
+        <button type="submit" class="btn btn-primary">🔬 Run Audit</button>
+      </form>
+      {{#if lead.email}}
+      <form action="/leads/{{lead.id}}/email" method="POST" style="display:inline">
+        <button type="submit" class="btn btn-secondary">📧 Send Email</button>
+      </form>
+      {{/if}}
+      <a href="/leads/{{lead.id}}/edit" class="btn btn-ghost">✏️ Edit</a>
+      <form action="/leads/{{lead.id}}?_method=DELETE" method="POST" style="display:inline"
+            onsubmit="return confirm('Delete this lead?')">
+        <button type="submit" class="btn btn-danger">🗑 Delete</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 2 column info + audit -->
+<div class="two-col-grid mt-4">
+
+  <!-- Contact Info -->
+  <div class="card">
+    <div class="card-header"><h3>📬 Contact Details</h3></div>
+    <div class="info-list">
+      <div class="info-row">
+        <span>Email</span>
+        <strong>{{#if lead.email}}<a href="mailto:{{lead.email}}" style="color:var(--accent2)">{{lead.email}}</a>{{else}}—{{/if}}</strong>
+      </div>
+      <div class="info-row">
+        <span>Phone</span>
+        <strong>{{#if lead.phone}}<a href="tel:{{lead.phone}}" style="color:var(--accent2)">{{lead.phone}}</a>{{else}}—{{/if}}</strong>
+      </div>
+      <div class="info-row">
+        <span>Decision Maker</span>
+        <strong>{{#if lead.decisionMaker}}👤 {{lead.decisionMaker}}{{else}}—{{/if}}</strong>
+      </div>
+      <div class="info-row">
+        <span>Title</span>
+        <strong>{{lead.decisionTitle}}{{#unless lead.decisionTitle}}—{{/unless}}</strong>
+      </div>
+      <div class="info-row">
+        <span>LinkedIn</span>
+        <strong>{{#if lead.linkedinUrl}}<a href="{{lead.linkedinUrl}}" target="_blank" style="color:#0077b5">🔗 View Profile</a>{{else}}—{{/if}}</strong>
+      </div>
+      <div class="info-row">
+        <span>Email Sent</span>
+        <strong>{{#if lead.emailSentAt}}{{formatDate lead.emailSentAt}}{{else}}Not sent{{/if}}</strong>
+      </div>
+      <div class="info-row">
+        <span>Report Clicked</span>
+        <strong>{{#if lead.emailClickedAt}}✅ {{formatDate lead.emailClickedAt}}{{else}}Not opened{{/if}}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Scores -->
+  <div class="card">
+    <div class="card-header">
+      <h3>🔬 Audit Scores</h3>
+      {{#if lead.audit}}
+        {{#if lead.trackingToken}}
+        <a href="/report/{{lead.trackingToken}}" target="_blank" class="btn btn-ghost btn-sm">📊 View Report</a>
+        {{/if}}
+      {{/if}}
+    </div>
+
+    {{#if lead.audit}}
+    <div class="scores-grid">
+      <div class="score-item">
+        <div class="score-ring {{scoreBadgeClass lead.audit.seoScore}}">{{lead.audit.seoScore}}</div>
+        <div class="score-label">SEO</div>
+      </div>
+      <div class="score-item">
+        <div class="score-ring {{scoreBadgeClass lead.audit.performanceScore}}">{{lead.audit.performanceScore}}</div>
+        <div class="score-label">Speed</div>
+      </div>
+      <div class="score-item">
+        <div class="score-ring {{scoreBadgeClass lead.audit.accessibilityScore}}">{{lead.audit.accessibilityScore}}</div>
+        <div class="score-label">UX</div>
+      </div>
+      <div class="score-item">
+        <div class="score-ring {{scoreBadgeClass lead.audit.overallScore}}">{{lead.audit.overallScore}}</div>
+        <div class="score-label">Overall</div>
+      </div>
+    </div>
+
+    <!-- Vitals -->
+    {{#if lead.audit.lcp}}
+    <div class="vitals-grid" style="border-top:1px solid var(--border)">
+      <div class="vital-item">
+        <div class="vital-label">LCP</div>
+        <div class="vital-value">{{lead.audit.lcp}}s</div>
+        <div class="vital-desc">Largest Paint</div>
+      </div>
+      <div class="vital-item">
+        <div class="vital-label">CLS</div>
+        <div class="vital-value">{{lead.audit.cls}}</div>
+        <div class="vital-desc">Layout Shift</div>
+      </div>
+      <div class="vital-item">
+        <div class="vital-label">INP</div>
+        <div class="vital-value">{{lead.audit.inp}}s</div>
+        <div class="vital-desc">Interaction</div>
+      </div>
+      <div class="vital-item">
+        <div class="vital-label">TTFB</div>
+        <div class="vital-value">{{lead.audit.ttfb}}s</div>
+        <div class="vital-desc">Server Time</div>
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- Audit Status -->
+    <div class="info-row" style="padding:12px 20px;">
+      <span>Audit Status</span>
+      <span class="badge badge-{{lead.audit.auditStatus}}">{{lead.audit.auditStatus}}</span>
+    </div>
+
+    {{else}}
+    <div class="empty-audit center-card" style="padding:40px">
+      <div class="empty-icon">🔬</div>
+      <p style="color:var(--text2);margin-bottom:16px">No audit run yet</p>
+      <form action="/leads/{{lead.id}}/audit" method="POST">
+        <button type="submit" class="btn btn-primary">Run Full Audit</button>
+      </form>
+    </div>
+    {{/if}}
+  </div>
+</div>
+
+<!-- Issues Detail -->
+{{#if lead.audit}}
+<div class="card mt-4">
+  <div class="card-header"><h3>⚠️ Issues Found</h3></div>
+  <div class="issues-grid">
+    <div class="issue-panel">
+      <h4>🔎 SEO Issues ({{lead.audit.seoIssues.length}})</h4>
+      {{#each lead.audit.seoIssues}}
+        <div class="issue-item">⚠ {{this}}</div>
+      {{else}}
+        <div class="no-issues">✓ No SEO issues</div>
+      {{/each}}
+    </div>
+    <div class="issue-panel">
+      <h4>⚡ Speed Issues ({{lead.audit.speedIssues.length}})</h4>
+      {{#each lead.audit.speedIssues}}
+        <div class="issue-item">⚠ {{this}}</div>
+      {{else}}
+        <div class="no-issues">✓ No speed issues</div>
+      {{/each}}
+    </div>
+    <div class="issue-panel">
+      <h4>📱 UX Issues ({{lead.audit.uxIssues.length}})</h4>
+      {{#each lead.audit.uxIssues}}
+        <div class="issue-item">⚠ {{this}}</div>
+      {{else}}
+        <div class="no-issues">✓ No UX issues</div>
+      {{/each}}
+    </div>
+    <div class="issue-panel">
+      <h4>🛡 Security Issues ({{lead.audit.securityIssues.length}})</h4>
+      {{#each lead.audit.securityIssues}}
+        <div class="issue-item" style="color:var(--danger)">🚨 {{this}}</div>
+      {{else}}
+        <div class="no-issues">✓ No security issues</div>
+      {{/each}}
+    </div>
+  </div>
+</div>
+{{/if}}
+
+<!-- Notes -->
+{{#if lead.notes}}
+<div class="card mt-4">
+  <div class="card-header"><h3>📝 Notes</h3></div>
+  <div style="padding:16px 20px;font-size:13px;color:var(--text2)">{{lead.notes}}</div>
+</div>
+{{/if}}

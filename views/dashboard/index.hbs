@@ -1,0 +1,194 @@
+<!-- Stats Row -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon-wrap" style="background:rgba(79,70,229,0.15)">📋</div>
+    <div class="stat-body">
+      <div class="stat-value">{{stats.totalLeads}}</div>
+      <div class="stat-label">Total Leads</div>
+    </div>
+    <div class="stat-trend">+{{stats.todayLeads}} today</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon-wrap" style="background:rgba(16,185,129,0.15)">🔬</div>
+    <div class="stat-body">
+      <div class="stat-value">{{stats.audited}}</div>
+      <div class="stat-label">Audited</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon-wrap" style="background:rgba(245,158,11,0.15)">📧</div>
+    <div class="stat-body">
+      <div class="stat-value">{{stats.emailed}}</div>
+      <div class="stat-label">Emails Sent</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon-wrap" style="background:rgba(233,69,96,0.15)">👆</div>
+    <div class="stat-body">
+      <div class="stat-value">{{stats.clicked}}</div>
+      <div class="stat-label">Report Opened</div>
+    </div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-icon-wrap" style="background:rgba(20,184,166,0.15)">💰</div>
+    <div class="stat-body">
+      <div class="stat-value">{{stats.converted}}</div>
+      <div class="stat-label">Converted</div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions mt-4">
+  <a href="/search" class="quick-action-btn primary">
+    <span>🔍</span>
+    <div>
+      <strong>Search Company</strong>
+      <small>Find website + contacts</small>
+    </div>
+  </a>
+  <a href="/leads/new" class="quick-action-btn">
+    <span>➕</span>
+    <div>
+      <strong>Add Lead</strong>
+      <small>Manual entry</small>
+    </div>
+  </a>
+  <a href="#" onclick="document.getElementById('scrapeModal').style.display='flex';return false;" class="quick-action-btn">
+    <span>🌐</span>
+    <div>
+      <strong>Bulk Scrape</strong>
+      <small>Justdial / Directory</small>
+    </div>
+  </a>
+  <a href="/leads?status=audited" class="quick-action-btn">
+    <span>📤</span>
+    <div>
+      <strong>Send Emails</strong>
+      <small>{{stats.pendingEmail}} pending</small>
+    </div>
+  </a>
+</div>
+
+<!-- Pipeline Bar -->
+<div class="card mt-4">
+  <div class="card-header"><h3>📈 Lead Pipeline</h3></div>
+  <div class="pipeline-bar-wrap">
+    <div class="pipeline-steps">
+      <div class="p-step"><div class="p-num">{{stats.totalLeads}}</div><div class="p-label">Found</div></div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-num">{{stats.audited}}</div><div class="p-label">Audited</div></div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-num">{{stats.emailed}}</div><div class="p-label">Emailed</div></div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-num">{{stats.clicked}}</div><div class="p-label">Opened</div></div>
+      <div class="p-arrow">→</div>
+      <div class="p-step accent"><div class="p-num">{{stats.converted}}</div><div class="p-label">Converted</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Leads Table -->
+<div class="card mt-4">
+  <div class="card-header">
+    <h3>Recent Leads</h3>
+    <div class="header-actions">
+      <a href="/leads" class="btn btn-ghost btn-sm">View All</a>
+      <a href="/leads/new" class="btn btn-primary btn-sm">+ Add</a>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Contact</th>
+          <th>Score</th>
+          <th>Status</th>
+          <th>Added</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each recentLeads}}
+        <tr>
+          <td>
+            <div class="company-cell">
+              <strong>{{companyName}}</strong>
+              <small><a href="{{companyUrl}}" target="_blank" class="url-link">{{truncateUrl companyUrl}}</a></small>
+            </div>
+          </td>
+          <td>
+            {{#if email}}<div class="text-sm">📧 {{email}}</div>{{/if}}
+            {{#if phone}}<div class="text-sm">📱 {{phone}}</div>{{/if}}
+            {{#if decisionMaker}}<div class="text-sm text-accent">👤 {{decisionMaker}}</div>{{/if}}
+          </td>
+          <td>
+            {{#if audit.overallScore}}
+              <span class="score-badge {{scoreBadgeClass audit.overallScore}}">{{audit.overallScore}}/100</span>
+            {{else}}
+              <span class="badge badge-muted">—</span>
+            {{/if}}
+          </td>
+          <td><span class="status-badge status-{{status}}">{{status}}</span></td>
+          <td class="text-muted">{{createdAtFormatted}}</td>
+          <td>
+            <div class="action-btns">
+              <a href="/leads/{{id}}" class="btn btn-ghost btn-xs">View</a>
+              {{#unless audit.overallScore}}
+              <form action="/leads/{{id}}/audit" method="POST" style="display:inline">
+                <button type="submit" class="btn btn-primary btn-xs">Audit</button>
+              </form>
+              {{/unless}}
+            </div>
+          </td>
+        </tr>
+        {{else}}
+        <tr>
+          <td colspan="6" class="empty-state">
+            No leads yet.
+            <a href="/search">Search a company</a> or <a href="/leads/new">add manually</a>.
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Chart -->
+<div class="card mt-4">
+  <div class="card-header"><h3>📊 Pipeline Status Chart</h3></div>
+  <div style="padding:24px;">
+    <canvas id="statusChart" height="70"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  const raw = {{{statusCounts}}};
+  const colorMap = {
+    scraped: '#4f46e5', auditing: '#a855f7', audited: '#10b981',
+    emailed: '#f59e0b', clicked: '#34d399', converted: '#14b8a6', dead: '#6b7280'
+  };
+  new Chart(document.getElementById('statusChart'), {
+    type: 'bar',
+    data: {
+      labels: raw.map(r => r.status.charAt(0).toUpperCase() + r.status.slice(1)),
+      datasets: [{
+        data: raw.map(r => parseInt(r.count)),
+        backgroundColor: raw.map(r => colorMap[r.status] || '#4f46e5'),
+        borderRadius: 8,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0, color: '#94a3b8' }, grid: { color: '#2a2a40' } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      }
+    }
+  });
+</script>

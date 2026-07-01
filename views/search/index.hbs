@@ -1,0 +1,156 @@
+<!-- Search Hero -->
+<div class="search-hero">
+  <div class="search-hero-inner">
+    <div class="search-icon-big">🔍</div>
+    <h2>Find Company & Extract Contacts</h2>
+    <p>Enter a company name → we'll find their website, email, phone & decision makers automatically</p>
+  </div>
+</div>
+
+<!-- Single Search -->
+<div class="search-grid">
+
+  <div class="card">
+    <div class="card-header">
+      <h3>🏢 Single Company Search</h3>
+    </div>
+    <div class="form-body">
+      <form action="/search" method="POST">
+        <div class="form-group">
+          <label>Company Name *</label>
+          <input type="text" name="companyName" class="form-control" placeholder="e.g. Zomato, Nykaa, Razorpay" required autofocus />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City / Area</label>
+            <input type="text" name="city" class="form-control" placeholder="e.g. Delhi, Mumbai, Bangalore" />
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <select name="industry" class="form-control">
+              <option value="">Select Industry</option>
+              <option>E-commerce</option>
+              <option>SaaS</option>
+              <option>Healthcare</option>
+              <option>Real Estate</option>
+              <option>FinTech</option>
+              <option>EdTech</option>
+              <option>Logistics</option>
+              <option>D2C Brand</option>
+              <option>Manufacturing</option>
+              <option>IT Services</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label class="toggle-label">
+            <input type="checkbox" name="autoAudit" value="on" checked />
+            <span class="toggle-text">🔬 Auto-run audit after finding</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" name="autoEmail" value="on" />
+            <span class="toggle-text">📧 Auto-send email after audit</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          🚀 Search & Extract Contacts
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk Search -->
+  <div class="card">
+    <div class="card-header">
+      <h3>📋 Bulk Company Search</h3>
+      <span class="badge badge-neutral">Max 20</span>
+    </div>
+    <div class="form-body">
+      <form action="/search/bulk" method="POST">
+        <div class="form-group">
+          <label>Company Names (one per line)</label>
+          <textarea name="companies" class="form-control" rows="6"
+            placeholder="Infosys&#10;Wipro&#10;HCL Technologies&#10;Tech Mahindra&#10;Mphasis"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City / Area</label>
+            <input type="text" name="city" class="form-control" placeholder="e.g. Bangalore" />
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <select name="industry" class="form-control">
+              <option value="">Select</option>
+              <option>IT Services</option>
+              <option>E-commerce</option>
+              <option>SaaS</option>
+              <option>FinTech</option>
+              <option>D2C Brand</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label class="toggle-label">
+            <input type="checkbox" name="autoAudit" value="on" checked />
+            <span class="toggle-text">🔬 Auto-audit all</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-secondary btn-full">
+          🔎 Start Bulk Search
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- How it Works -->
+<div class="card mt-4">
+  <div class="card-header"><h3>⚡ How It Works</h3></div>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-icon">🔍</div>
+      <div class="how-text">
+        <strong>Google Search</strong>
+        <span>Find official website URL</span>
+      </div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-icon">📬</div>
+      <div class="how-text">
+        <strong>Extract Contacts</strong>
+        <span>Email, phone, LinkedIn</span>
+      </div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-icon">🔬</div>
+      <div class="how-text">
+        <strong>Run Full Audit</strong>
+        <span>SEO, Speed, Security, UX</span>
+      </div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-icon">📊</div>
+      <div class="how-text">
+        <strong>Generate Report</strong>
+        <span>Beautiful public link</span>
+      </div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">5</div>
+      <div class="how-icon">📧</div>
+      <div class="how-text">
+        <strong>Send Email</strong>
+        <span>Auto-outreach to lead</span>
+      </div>
+    </div>
+  </div>
+</div>
