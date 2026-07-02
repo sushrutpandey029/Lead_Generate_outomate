@@ -1,156 +1,357 @@
 <!-- Search Hero -->
 <div class="search-hero">
   <div class="search-hero-inner">
-    <div class="search-icon-big">🔍</div>
-    <h2>Find Company & Extract Contacts</h2>
-    <p>Enter a company name → we'll find their website, email, phone & decision makers automatically</p>
+    <div class="search-icon-big">🚀</div>
+    <h2>Lead Discovery Platform</h2>
+    <p>
+      Discover companies using Google Search (SerpAPI), extract business
+      information, audit websites and generate qualified sales leads.
+    </p>
   </div>
 </div>
 
-<!-- Single Search -->
 <div class="search-grid">
 
+  <!-- Lead Discovery -->
   <div class="card">
     <div class="card-header">
-      <h3>🏢 Single Company Search</h3>
+      <h3>🔍 Discover Companies</h3>
     </div>
+
     <div class="form-body">
-      <form action="/search" method="POST">
-        <div class="form-group">
-          <label>Company Name *</label>
-          <input type="text" name="companyName" class="form-control" placeholder="e.g. Zomato, Nykaa, Razorpay" required autofocus />
-        </div>
+      <form action="/search/discover" method="POST">
+
         <div class="form-row">
+
           <div class="form-group">
-            <label>City / Area</label>
-            <input type="text" name="city" class="form-control" placeholder="e.g. Delhi, Mumbai, Bangalore" />
-          </div>
-          <div class="form-group">
-            <label>Industry</label>
-            <select name="industry" class="form-control">
+            <label>Industry *</label>
+            <select class="form-control" name="industry" required>
               <option value="">Select Industry</option>
+
+              <option>Healthcare</option>
+              <option>IT Services</option>
+              <option>Manufacturing</option>
+              <option>Real Estate</option>
+              <option>Education</option>
+              <option>Retail</option>
+              <option>Finance</option>
+              <option>Construction</option>
+              <option>Hospitality</option>
+              <option>Logistics</option>
               <option>E-commerce</option>
               <option>SaaS</option>
-              <option>Healthcare</option>
-              <option>Real Estate</option>
               <option>FinTech</option>
-              <option>EdTech</option>
-              <option>Logistics</option>
-              <option>D2C Brand</option>
-              <option>Manufacturing</option>
-              <option>IT Services</option>
+
             </select>
           </div>
+
+          <div class="form-group">
+            <label>City *</label>
+            <input
+              type="text"
+              name="city"
+              class="form-control"
+              placeholder="Noida"
+              required
+            />
+          </div>
+
         </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Area (Optional)</label>
+            <input
+              type="text"
+              name="area"
+              class="form-control"
+              placeholder="Sector 62"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Maximum Results</label>
+            <select name="limit" class="form-control">
+
+              <option value="10">10 Companies</option>
+              <option value="20">20 Companies</option>
+              <option value="50">50 Companies</option>
+              <option value="100">100 Companies</option>
+
+            </select>
+          </div>
+
+        </div>
+
         <div class="toggle-row">
+
           <label class="toggle-label">
-            <input type="checkbox" name="autoAudit" value="on" checked />
-            <span class="toggle-text">🔬 Auto-run audit after finding</span>
+            <input
+              type="checkbox"
+              name="extractContacts"
+              checked
+            />
+            <span class="toggle-text">
+              📬 Extract Emails, Phones & Social Links
+            </span>
           </label>
+
           <label class="toggle-label">
-            <input type="checkbox" name="autoEmail" value="on" />
-            <span class="toggle-text">📧 Auto-send email after audit</span>
+            <input
+              type="checkbox"
+              name="autoAudit"
+              checked
+            />
+            <span class="toggle-text">
+              🔬 Run Website Audit
+            </span>
           </label>
+
         </div>
-        <button type="submit" class="btn btn-primary btn-full">
-          🚀 Search & Extract Contacts
+
+        <div class="toggle-row">
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="findDecisionMaker"
+              checked
+            />
+            <span class="toggle-text">
+              👤 Find Decision Makers
+            </span>
+          </label>
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="autoEmail"
+            />
+            <span class="toggle-text">
+              📧 Auto Outreach
+            </span>
+          </label>
+
+        </div>
+
+        <button class="btn btn-primary btn-full">
+
+          🚀 Discover Leads
+
         </button>
+
       </form>
+
     </div>
+
   </div>
 
-  <!-- Bulk Search -->
+  <!-- Specific Company -->
   <div class="card">
+
     <div class="card-header">
-      <h3>📋 Bulk Company Search</h3>
-      <span class="badge badge-neutral">Max 20</span>
+      <h3>🏢 Search Specific Company</h3>
     </div>
+
     <div class="form-body">
-      <form action="/search/bulk" method="POST">
+
+      <form action="/search/company" method="POST">
+
         <div class="form-group">
-          <label>Company Names (one per line)</label>
-          <textarea name="companies" class="form-control" rows="6"
-            placeholder="Infosys&#10;Wipro&#10;HCL Technologies&#10;Tech Mahindra&#10;Mphasis"></textarea>
+
+          <label>Company Name *</label>
+
+          <input
+            type="text"
+            name="companyName"
+            class="form-control"
+            placeholder="Infosys"
+            required
+          />
+
         </div>
+
         <div class="form-row">
+
           <div class="form-group">
-            <label>City / Area</label>
-            <input type="text" name="city" class="form-control" placeholder="e.g. Bangalore" />
+
+            <label>City</label>
+
+            <input
+              type="text"
+              name="city"
+              class="form-control"
+              placeholder="Bangalore"
+            />
+
           </div>
+
           <div class="form-group">
+
             <label>Industry</label>
-            <select name="industry" class="form-control">
-              <option value="">Select</option>
-              <option>IT Services</option>
-              <option>E-commerce</option>
-              <option>SaaS</option>
-              <option>FinTech</option>
-              <option>D2C Brand</option>
-            </select>
+
+            <input
+              type="text"
+              name="industry"
+              class="form-control"
+              placeholder="IT Services"
+            />
+
           </div>
+
         </div>
+
         <div class="toggle-row">
+
           <label class="toggle-label">
-            <input type="checkbox" name="autoAudit" value="on" checked />
-            <span class="toggle-text">🔬 Auto-audit all</span>
+
+            <input
+              type="checkbox"
+              name="extractContacts"
+              checked
+            />
+
+            <span class="toggle-text">
+
+              📬 Extract Contacts
+
+            </span>
+
           </label>
+
+          <label class="toggle-label">
+
+            <input
+              type="checkbox"
+              name="autoAudit"
+              checked
+            />
+
+            <span class="toggle-text">
+
+              🔬 Run Audit
+
+            </span>
+
+          </label>
+
         </div>
-        <button type="submit" class="btn btn-secondary btn-full">
-          🔎 Start Bulk Search
+
+        <button class="btn btn-secondary btn-full">
+
+          🔎 Search Company
+
         </button>
+
       </form>
+
     </div>
+
   </div>
 
 </div>
 
-<!-- How it Works -->
+<!-- Workflow -->
+
 <div class="card mt-4">
-  <div class="card-header"><h3>⚡ How It Works</h3></div>
-  <div class="how-steps">
-    <div class="how-step">
-      <div class="how-num">1</div>
-      <div class="how-icon">🔍</div>
-      <div class="how-text">
-        <strong>Google Search</strong>
-        <span>Find official website URL</span>
-      </div>
-    </div>
-    <div class="how-arrow">→</div>
-    <div class="how-step">
-      <div class="how-num">2</div>
-      <div class="how-icon">📬</div>
-      <div class="how-text">
-        <strong>Extract Contacts</strong>
-        <span>Email, phone, LinkedIn</span>
-      </div>
-    </div>
-    <div class="how-arrow">→</div>
-    <div class="how-step">
-      <div class="how-num">3</div>
-      <div class="how-icon">🔬</div>
-      <div class="how-text">
-        <strong>Run Full Audit</strong>
-        <span>SEO, Speed, Security, UX</span>
-      </div>
-    </div>
-    <div class="how-arrow">→</div>
-    <div class="how-step">
-      <div class="how-num">4</div>
-      <div class="how-icon">📊</div>
-      <div class="how-text">
-        <strong>Generate Report</strong>
-        <span>Beautiful public link</span>
-      </div>
-    </div>
-    <div class="how-arrow">→</div>
-    <div class="how-step">
-      <div class="how-num">5</div>
-      <div class="how-icon">📧</div>
-      <div class="how-text">
-        <strong>Send Email</strong>
-        <span>Auto-outreach to lead</span>
-      </div>
-    </div>
+
+  <div class="card-header">
+
+    <h3>⚡ Discovery Workflow</h3>
+
   </div>
+
+  <div class="how-steps">
+
+    <div class="how-step">
+
+      <div class="how-num">1</div>
+
+      <div class="how-icon">🌐</div>
+
+      <div class="how-text">
+
+        <strong>SerpAPI Search</strong>
+
+        <span>Discover companies using Google Search</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">2</div>
+
+      <div class="how-icon">🏢</div>
+
+      <div class="how-text">
+
+        <strong>Find Official Website</strong>
+
+        <span>Remove directories & keep company websites</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">3</div>
+
+      <div class="how-icon">📬</div>
+
+      <div class="how-text">
+
+        <strong>Extract Contacts</strong>
+
+        <span>Email, Phone, LinkedIn & Social Profiles</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">4</div>
+
+      <div class="how-icon">🔬</div>
+
+      <div class="how-text">
+
+        <strong>Website Audit</strong>
+
+        <span>SEO, Speed, Security & Accessibility</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">5</div>
+
+      <div class="how-icon">💾</div>
+
+      <div class="how-text">
+
+        <strong>Save Lead</strong>
+
+        <span>Store lead, audit report & outreach history</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>

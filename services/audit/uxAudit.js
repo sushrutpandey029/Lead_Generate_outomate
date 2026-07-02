@@ -1,8 +1,4 @@
-/**
- * Layer 3 – UI/UX & Accessibility Audit
- * Uses: axios + cheerio (free)
- * Checks: mobile meta, contrast hints, broken links, viewport, forms
- */
+
 import axios from 'axios';
 import { load } from 'cheerio';
 

@@ -6,7 +6,7 @@ export const AuditReport = sequelize.define('AuditReport', {
   leadId: { type: DataTypes.INTEGER, allowNull: false },
 
   // ── Layer 1 : SEO ──────────────────────────────────────────────────
-  seoScore:           { type: DataTypes.INTEGER },        // 0-100
+  seoScore:           { type: DataTypes.INTEGER },       
   missingMetaTitle:   { type: DataTypes.BOOLEAN, defaultValue: false },
   missingMetaDesc:    { type: DataTypes.BOOLEAN, defaultValue: false },
   missingH1:          { type: DataTypes.BOOLEAN, defaultValue: false },
@@ -17,9 +17,9 @@ export const AuditReport = sequelize.define('AuditReport', {
 
   // ── Layer 2 : Speed ────────────────────────────────────────────────
   performanceScore:   { type: DataTypes.INTEGER },
-  lcp:                { type: DataTypes.FLOAT },          // seconds
+  lcp:                { type: DataTypes.FLOAT },         
   cls:                { type: DataTypes.FLOAT },
-  inp:                { type: DataTypes.FLOAT },          // ms
+  inp:                { type: DataTypes.FLOAT },       
   fcp:                { type: DataTypes.FLOAT },
   ttfb:               { type: DataTypes.FLOAT },
   speedIssues:        { type: DataTypes.JSON },
@@ -40,7 +40,7 @@ export const AuditReport = sequelize.define('AuditReport', {
   techIssues:         { type: DataTypes.JSON },
 
   // ── Layer 5 : Security ─────────────────────────────────────────────
-  securityGrade:      { type: DataTypes.STRING(5) },     // A+ → F
+  securityGrade:      { type: DataTypes.STRING(5) },    
   sslValid:           { type: DataTypes.BOOLEAN, defaultValue: false },
   sslExpiresAt:       { type: DataTypes.DATE },
   missingHeaders:     { type: DataTypes.JSON },
@@ -56,7 +56,7 @@ export const AuditReport = sequelize.define('AuditReport', {
   },
   auditStartedAt:     { type: DataTypes.DATE },
   auditCompletedAt:   { type: DataTypes.DATE },
-  rawJson:            { type: DataTypes.JSON }            // temp storage, clear after extract
+  rawJson:            { type: DataTypes.JSON }           
 }, {
   tableName: 'audit_reports',
   timestamps: true

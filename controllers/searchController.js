@@ -1,150 +1,176 @@
-/**
- * Search Controller
- * Google Search → Extract Contacts → Save Lead → Run Audit → Email
- */
-import { discoverContacts } from '../services/scraper/contactExtractor.js';
-import { runFullAudit } from '../services/audit/auditOrchestrator.js';
-import { sendAuditEmail } from '../services/emailService.js';
-import { Lead, AuditReport } from '../models/index.js';
-import { v4 as uuidv4 } from 'uuid';
+
+import { discoverContacts } from "../services/scraper/contactExtractor.js";
+import { runFullAudit } from "../services/audit/auditOrchestrator.js";
+import { sendAuditEmail } from "../services/emailService.js";
+import { Lead, AuditReport } from "../models/index.js";
+import { v4 as uuidv4 } from "uuid";
+import axios from "axios";
+import crypto from "crypto";
 
 // GET /search  — Search form page
 export const searchForm = (req, res) => {
-  res.render('search/index', {
-    title: 'Search & Discover Leads',
-    flash: { success: req.flash('success'), error: req.flash('error') }
+  res.render("search/index", {
+    title: "Search & Discover Leads",
+    flash: { success: req.flash("success"), error: req.flash("error") },
   });
 };
 
-// POST /search  — Run discovery
-export const runSearch = async (req, res) => {
-  const { companyName, city, industry, autoAudit, autoEmail } = req.body;
 
-  if (!companyName) {
-    req.flash('error', 'Company name is required');
-    return res.redirect('/search');
-  }
 
+
+export const discoverCompanies = async (req, res) => {
   try {
-    // Discover contacts
-    const discovered = await discoverContacts(companyName, city || '');
+    const {
+      industry,
+      city,
+      area,
+      limit,
+      autoAudit,
+      extractContacts,
+      autoEmail,
+      findDecisionMaker,
+    } = req.body;
 
-    if (discovered.error || !discovered.companyUrl) {
-      req.flash('error', `Could not find website for "${companyName}". ${discovered.error || ''}`);
-      return res.redirect('/search');
-    }
+    // Build Google Search Query
+    const query = `${industry} companies in ${city} ${area || ""}`.trim();
 
-    // Check duplicate
-    let lead = await Lead.findOne({ where: { companyUrl: discovered.companyUrl } });
+    // Search using SerpAPI
+    const response = await axios.get(process.env.SERP_API_URL, {
+      params: {
+        engine: process.env.SERP_ENGINE,
+        q: query,
+        api_key: process.env.SERP_API_KEY,
+        num: limit || process.env.DEFAULT_SEARCH_LIMIT,
+      },
+    });
 
-    if (!lead) {
-      lead = await Lead.create({
-        companyName:   companyName,
-        companyUrl:    discovered.companyUrl,
-        email:         discovered.email,
-        phone:         discovered.phone,
-        linkedinUrl:   discovered.linkedinUrl,
-        decisionMaker: discovered.decisionMaker,
-        decisionTitle: discovered.decisionTitle,
-        industry:      industry || null,
-        area:          city || null,
-        trackingToken: uuidv4().replace(/-/g, '').slice(0, 32),
-        status:        'scraped'
+    const companies = response.data.local_results?.places || [];
+
+    let inserted = 0;
+    let existing = 0;
+
+    // Save Leads
+    for (const company of companies) {
+      const website = company.links?.website || "";
+
+      // Skip if website doesn't exist
+      if (!website) continue;
+
+      const [lead, created] = await Lead.findOrCreate({
+        where: {
+          companyUrl: website,
+        },
+        defaults: {
+          companyName: company.title || "",
+          companyUrl: website,
+          industry,
+          area: company.address || area || city,
+          phone: company.phone || null,
+
+          companySize: "small",
+          trafficLevel: "medium",
+
+          trackingToken: crypto.randomUUID(),
+
+          status: "scraped",
+        },
       });
-    } else {
-      // Update missing fields
-      const updates = {};
-      if (!lead.email        && discovered.email)         updates.email         = discovered.email;
-      if (!lead.phone        && discovered.phone)         updates.phone         = discovered.phone;
-      if (!lead.linkedinUrl  && discovered.linkedinUrl)   updates.linkedinUrl   = discovered.linkedinUrl;
-      if (!lead.decisionMaker && discovered.decisionMaker) updates.decisionMaker = discovered.decisionMaker;
-      if (!lead.decisionTitle && discovered.decisionTitle) updates.decisionTitle = discovered.decisionTitle;
-      if (Object.keys(updates).length) await lead.update(updates);
 
-      req.flash('success', `Lead already exists — updated with latest contact info.`);
+      if (created) {
+        inserted++;
+      } else {
+        existing++;
+      }
+
     }
 
-    // Auto-audit if requested
-    if (autoAudit === 'on') {
-      runFullAudit(lead.id)
-        .then(async (audit) => {
-          // Auto-email after audit if requested
-          if (autoEmail === 'on' && lead.email) {
-            try {
-              await lead.reload();
-              await sendAuditEmail(lead, audit);
-            } catch (e) {
-              console.error('Auto-email failed:', e.message);
-            }
-          }
-        })
-        .catch(e => console.error('Auto-audit failed:', e.message));
-
-      req.flash('success', `✅ Lead saved! Audit started for ${discovered.companyUrl}`);
-    } else {
-      req.flash('success', `✅ Lead saved: ${companyName} → ${discovered.companyUrl}`);
-    }
-
-    res.redirect(`/leads/${lead.id}`);
-
+    return res.redirect("/leads");
   } catch (err) {
-    console.error('Search error:', err);
-    req.flash('error', err.message);
-    res.redirect('/search');
+    console.error("Discover Companies Error:", err);
+
+    return res.status(500).json({
+      success: false,
+      message: err.message,
+    });
   }
 };
 
-// POST /search/bulk  — Bulk search (list of companies)
+export const searchCompany = async (req, res) => {
+  try {
+    const {
+      companyName,
+
+      city,
+
+      industry,
+    } = req.body;
+
+    const query = `${companyName} ${city || ""} ${industry || ""}`;
+
+    const response = await axios.get(
+      "https://serpapi.com/search.json",
+
+      {
+        params: {
+          engine: "google",
+
+          q: query,
+
+          api_key: process.env.SERP_API_KEY,
+        },
+      },
+    );
+
+    return res.render("company-result", {
+      company: response.data,
+    });
+  } catch (err) {
+    console.log(err);
+
+    return res.redirect("/search");
+  }
+};
+
 export const bulkSearch = async (req, res) => {
-  const { companies, city, industry, autoAudit } = req.body;
+  try {
+    const companies = req.body.companies
 
-  if (!companies) {
-    req.flash('error', 'Please enter at least one company name');
-    return res.redirect('/search');
-  }
+      .split("\n")
 
-  const list = companies.split('\n').map(s => s.trim()).filter(Boolean);
+      .map((item) => item.trim())
 
-  if (list.length > 20) {
-    req.flash('error', 'Max 20 companies at a time for bulk search');
-    return res.redirect('/search');
-  }
+      .filter(Boolean);
 
-  // Fire and forget
-  (async () => {
-    for (const name of list) {
-      try {
-        const discovered = await discoverContacts(name, city || '');
-        if (discovered.companyUrl) {
-          const exists = await Lead.findOne({ where: { companyUrl: discovered.companyUrl } });
-          if (!exists) {
-            const lead = await Lead.create({
-              companyName:   name,
-              companyUrl:    discovered.companyUrl,
-              email:         discovered.email,
-              phone:         discovered.phone,
-              linkedinUrl:   discovered.linkedinUrl,
-              decisionMaker: discovered.decisionMaker,
-              decisionTitle: discovered.decisionTitle,
-              industry:      industry || null,
-              area:          city || null,
-              trackingToken: uuidv4().replace(/-/g, '').slice(0, 32),
-              status:        'scraped'
-            });
-            if (autoAudit === 'on') {
-              await runFullAudit(lead.id).catch(e => console.error(e.message));
-            }
-          }
-        }
-        // Delay between searches
-        await new Promise(r => setTimeout(r, 3000 + Math.random() * 2000));
-      } catch (e) {
-        console.error(`Bulk search error for ${name}:`, e.message);
-      }
+    let results = [];
+
+    for (const company of companies) {
+      const response = await axios.get(
+        "https://serpapi.com/search.json",
+
+        {
+          params: {
+            engine: "google",
+
+            q: company,
+
+            api_key: process.env.SERP_API_KEY,
+          },
+        },
+      );
+
+      results.push({
+        company,
+
+        result: response.data,
+      });
     }
-    console.log(`✅ Bulk search complete for ${list.length} companies`);
-  })();
 
-  req.flash('success', `🔍 Bulk search started for ${list.length} companies. Check back in a few minutes.`);
-  res.redirect('/leads');
+    return res.render("bulk-result", {
+      companies: results,
+    });
+  } catch (err) {
+    console.log(err);
+
+    return res.redirect("/search");
+  }
 };

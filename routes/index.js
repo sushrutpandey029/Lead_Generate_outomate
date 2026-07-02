@@ -12,8 +12,9 @@ router.get('/dashboard', dashboardCtrl.index);
 
 // ── Search & Discover ────────────────────────────────────────────────
 router.get( '/search',      searchCtrl.searchForm);
-router.post('/search',      searchCtrl.runSearch);
-router.post('/search/bulk', searchCtrl.bulkSearch);
+// router.post('/search',      searchCtrl.runSearch);
+router.post('/search/discover', searchCtrl.discoverCompanies);
+// router.post('/search/bulk', searchCtrl.bulkSearch);
 
 // ── Leads ────────────────────────────────────────────────────────────
 router.get(   '/leads',           leadsCtrl.index);

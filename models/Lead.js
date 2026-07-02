@@ -20,7 +20,7 @@ export const Lead = sequelize.define('Lead', {
     defaultValue: 'scraped'
   },
   emailSentAt:    { type: DataTypes.DATE },
-  emailClickedAt: { type: DataTypes.DATE },
+  emailClickedAt: { type: DataTypes.DATE }, 
   whatsappSentAt: { type: DataTypes.DATE },
   notes:          { type: DataTypes.TEXT }
 }, {
