@@ -1,0 +1,222 @@
+<div class="rp-page">
+
+  <!-- Header Bar -->
+  <div class="rp-topbar">
+    <div class="rp-brand">⚡ RU Technology</div>
+    <div class="rp-topbar-actions">
+      <button onclick="printReport()" class="rp-btn-outline">🖨 Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="rp-hero">
+    <div class="rp-hero-content">
+      <div class="rp-domain-badge">🌐 {{lead.companyUrl}}</div>
+      <h1 class="rp-company-name">{{lead.companyName}}</h1>
+      <p class="rp-subtitle">Free Website Audit Report</p>
+
+      {{#if audit}}
+      <div class="rp-overall-wrap">
+        <div class="rp-overall-circle {{scoreBadgeClass audit.overallScore}}">
+          <div class="rp-circle-num">{{audit.overallScore}}</div>
+          <div class="rp-circle-label">/ 100</div>
+        </div>
+        <div class="rp-overall-text">
+          <div class="rp-overall-title">Overall Score</div>
+          <div class="rp-overall-sub">
+            {{#if (gte audit.overallScore 80)}}🟢 Good — minor improvements needed{{/if}}
+            {{#if (and (gte audit.overallScore 50) (lt audit.overallScore 80))}}🟡 Average — several issues found{{/if}}
+            {{#if (lt audit.overallScore 50)}}🔴 Poor — urgent fixes needed{{/if}}
+          </div>
+        </div>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if audit}}
+
+  <!-- Score Cards -->
+  <div class="rp-scores-row">
+    <div class="rp-score-card">
+      <div class="rp-score-icon">🔎</div>
+      <div class="rp-score-value {{scoreBadgeClass audit.seoScore}}">{{audit.seoScore}}</div>
+      <div class="rp-score-label">SEO</div>
+      <div class="rp-score-bar"><div class="rp-score-fill" style="width:{{audit.seoScore}}%;background:{{scoreColor audit.seoScore}}"></div></div>
+    </div>
+    <div class="rp-score-card">
+      <div class="rp-score-icon">⚡</div>
+      <div class="rp-score-value {{scoreBadgeClass audit.performanceScore}}">{{audit.performanceScore}}</div>
+      <div class="rp-score-label">Performance</div>
+      <div class="rp-score-bar"><div class="rp-score-fill" style="width:{{audit.performanceScore}}%;background:{{scoreColor audit.performanceScore}}"></div></div>
+    </div>
+    <div class="rp-score-card">
+      <div class="rp-score-icon">📱</div>
+      <div class="rp-score-value {{scoreBadgeClass audit.accessibilityScore}}">{{audit.accessibilityScore}}</div>
+      <div class="rp-score-label">Accessibility</div>
+      <div class="rp-score-bar"><div class="rp-score-fill" style="width:{{audit.accessibilityScore}}%;background:{{scoreColor audit.accessibilityScore}}"></div></div>
+    </div>
+    <div class="rp-score-card">
+      <div class="rp-score-icon">🛡</div>
+      <div class="rp-score-value {{#if audit.sslValid}}score-good{{else}}score-bad{{/if}}">{{#if audit.sslValid}}✅{{else}}❌{{/if}}</div>
+      <div class="rp-score-label">SSL / Security</div>
+      <div class="rp-score-sub">{{audit.securityGrade}}</div>
+    </div>
+  </div>
+
+  <!-- Core Web Vitals -->
+  {{#if audit.lcp}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">⚡ Core Web Vitals</h2>
+    <div class="rp-vitals-row">
+      <div class="rp-vital">
+        <div class="rp-vital-label">LCP</div>
+        <div class="rp-vital-value">{{audit.lcp}}s</div>
+        <div class="rp-vital-desc">Largest Contentful Paint</div>
+      </div>
+      <div class="rp-vital">
+        <div class="rp-vital-label">CLS</div>
+        <div class="rp-vital-value">{{audit.cls}}</div>
+        <div class="rp-vital-desc">Cumulative Layout Shift</div>
+      </div>
+      <div class="rp-vital">
+        <div class="rp-vital-label">INP</div>
+        <div class="rp-vital-value">{{audit.inp}}s</div>
+        <div class="rp-vital-desc">Interaction to Next Paint</div>
+      </div>
+      <div class="rp-vital">
+        <div class="rp-vital-label">TTFB</div>
+        <div class="rp-vital-value">{{audit.ttfb}}s</div>
+        <div class="rp-vital-desc">Time to First Byte</div>
+      </div>
+      <div class="rp-vital">
+        <div class="rp-vital-label">FCP</div>
+        <div class="rp-vital-value">{{audit.fcp}}s</div>
+        <div class="rp-vital-desc">First Contentful Paint</div>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+
+  <!-- Issues Sections -->
+  {{#if audit.seoIssues.length}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">🔎 SEO Issues <span class="rp-count-badge">{{audit.seoIssues.length}}</span></h2>
+    <div class="rp-issues-list">
+      {{#each audit.seoIssues}}
+      <div class="rp-issue rp-issue-warning">
+        <span class="rp-issue-icon">⚠️</span>
+        <span>{{this}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if audit.speedIssues.length}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">⚡ Speed Issues <span class="rp-count-badge">{{audit.speedIssues.length}}</span></h2>
+    <div class="rp-issues-list">
+      {{#each audit.speedIssues}}
+      <div class="rp-issue rp-issue-warning"><span class="rp-issue-icon">⚠️</span><span>{{this}}</span></div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if audit.uxIssues.length}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">📱 UX & Accessibility <span class="rp-count-badge">{{audit.uxIssues.length}}</span></h2>
+    <div class="rp-issues-list">
+      {{#each audit.uxIssues}}
+      <div class="rp-issue rp-issue-info"><span class="rp-issue-icon">ℹ️</span><span>{{this}}</span></div>
+      {{/each}}
+    </div>
+    {{#if audit.brokenLinks}}
+    <div class="rp-issue rp-issue-warning mt-2"><span class="rp-issue-icon">🔗</span><span>{{audit.brokenLinks}} broken links found</span></div>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{#if audit.securityIssues.length}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">🛡 Security Issues <span class="rp-count-badge rp-count-danger">{{audit.securityIssues.length}}</span></h2>
+    <div class="rp-issues-list">
+      {{#each audit.securityIssues}}
+      <div class="rp-issue rp-issue-danger"><span class="rp-issue-icon">🚨</span><span>{{this}}</span></div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  <!-- Tech Stack -->
+  {{#if audit.cms}}
+  <div class="rp-section">
+    <h2 class="rp-section-title">⚙️ Detected Tech Stack</h2>
+    <div class="rp-tech-chips">
+      {{#if audit.cms}}<span class="rp-chip">CMS: {{audit.cms}}</span>{{/if}}
+      {{#if audit.framework}}<span class="rp-chip">Framework: {{audit.framework}}</span>{{/if}}
+      {{#if audit.server}}<span class="rp-chip">Server: {{audit.server}}</span>{{/if}}
+      {{#if audit.analytics}}<span class="rp-chip">Analytics: {{audit.analytics}}</span>{{/if}}
+    </div>
+  </div>
+  {{/if}}
+
+  <!-- SSL Info -->
+  <div class="rp-section">
+    <h2 class="rp-section-title">🔒 SSL & Security</h2>
+    <div class="rp-ssl-row">
+      <div class="rp-ssl-item">
+        <span>SSL Certificate</span>
+        <strong>{{#if audit.sslValid}}✅ Valid{{else}}❌ Invalid / Missing{{/if}}</strong>
+      </div>
+      {{#if audit.sslExpiresAt}}
+      <div class="rp-ssl-item">
+        <span>Expires</span>
+        <strong>{{audit.sslExpiresAt}}</strong>
+      </div>
+      {{/if}}
+      {{#if audit.securityGrade}}
+      <div class="rp-ssl-item">
+        <span>Security Grade</span>
+        <strong class="grade-{{audit.securityGrade}}">{{audit.securityGrade}}</strong>
+      </div>
+      {{/if}}
+      <div class="rp-ssl-item">
+        <span>Mobile Responsive</span>
+        <strong>{{#if audit.mobileResponsive}}✅ Yes{{else}}❌ No{{/if}}</strong>
+      </div>
+    </div>
+  </div>
+
+  {{else}}
+  <div class="rp-pending">
+    <div class="rp-pending-icon">⏳</div>
+    <h2>Audit In Progress</h2>
+    <p>Your detailed report is being generated. Please check back in 2–3 minutes.</p>
+  </div>
+  {{/if}}
+
+  <!-- CTA -->
+  <div class="rp-cta">
+    <div class="rp-cta-inner">
+      <h2>Want us to fix all of this for you?</h2>
+      <p>RU Technology specialises in fixing exactly these issues — SEO, performance, security & UX.</p>
+      <div class="rp-cta-btns">
+        <a href="mailto:hello@rutechnology.in?subject=Website Audit Consultation - {{lead.companyName}}" class="rp-btn-primary">
+          📧 Get Free Consultation
+        </a>
+        <a href="https://wa.me/919999999999?text=Hi, I saw my website audit report for {{lead.companyUrl}}" class="rp-btn-whatsapp" target="_blank">
+          💬 WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="rp-footer">
+    <div>Report generated by <strong>RU Technology</strong> — rutechnology.in</div>
+    <div><a href="/unsubscribe/{{lead.trackingToken}}">Unsubscribe</a></div>
+  </div>
+
+</div>

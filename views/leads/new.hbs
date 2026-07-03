@@ -1,0 +1,99 @@
+<div class="card" style="max-width:680px;margin:0 auto;">
+  <div class="card-header"><h2>➕ Add Lead Manually</h2></div>
+  <form action="/leads" method="POST" class="form-body">
+
+    <div class="form-section">
+      <h3 class="section-title">Company Info</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company Name *</label>
+          <input type="text" name="companyName" class="form-control" required placeholder="Acme Pvt Ltd" />
+        </div>
+        <div class="form-group">
+          <label>Company URL *</label>
+          <input type="url" name="companyUrl" class="form-control" required placeholder="https://example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Industry</label>
+          <select name="industry" class="form-control">
+            <option value="">Select Industry</option>
+            <option value="e-commerce">E-commerce</option>
+            <option value="real-estate">Real Estate</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="logistics">Logistics</option>
+            <option value="fintech">FinTech</option>
+            <option value="d2c">D2C Brands</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Area / City</label>
+          <input type="text" name="area" class="form-control" placeholder="Mumbai" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Company Size</label>
+          <select name="companySize" class="form-control">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Traffic Level (Estimate)</label>
+          <select name="trafficLevel" class="form-control">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">Decision Maker</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="decisionMaker" class="form-control" placeholder="Rajesh Kumar" />
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="decisionTitle" class="form-control" placeholder="CEO / Founder / CTO" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>LinkedIn URL</label>
+        <input type="url" name="linkedinUrl" class="form-control" placeholder="https://linkedin.com/in/..." />
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">Contact Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" class="form-control" placeholder="founder@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea name="notes" class="form-control" rows="3" placeholder="Any additional context..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Lead</button>
+      <a href="/leads" class="btn btn-ghost">Cancel</a>
+    </div>
+
+  </form>
+</div>

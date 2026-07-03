@@ -1,0 +1,357 @@
+<!-- Search Hero -->
+<div class="search-hero">
+  <div class="search-hero-inner">
+    <div class="search-icon-big">🚀</div>
+    <h2>Lead Discovery Platform</h2>
+    <p>
+      Discover companies using Google Search (SerpAPI), extract business
+      information, audit websites and generate qualified sales leads.
+    </p>
+  </div>
+</div>
+
+<div class="search-grid">
+
+  <!-- Lead Discovery -->
+  <div class="card">
+    <div class="card-header">
+      <h3>🔍 Discover Companies</h3>
+    </div>
+
+    <div class="form-body">
+      <form action="/search/discover" method="POST">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Industry *</label>
+            <select class="form-control" name="industry" required>
+              <option value="">Select Industry</option>
+
+              <option>Healthcare</option>
+              <option>IT Services</option>
+              <option>Manufacturing</option>
+              <option>Real Estate</option>
+              <option>Education</option>
+              <option>Retail</option>
+              <option>Finance</option>
+              <option>Construction</option>
+              <option>Hospitality</option>
+              <option>Logistics</option>
+              <option>E-commerce</option>
+              <option>SaaS</option>
+              <option>FinTech</option>
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>City *</label>
+            <input
+              type="text"
+              name="city"
+              class="form-control"
+              placeholder="Noida"
+              required
+            />
+          </div>
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Area (Optional)</label>
+            <input
+              type="text"
+              name="area"
+              class="form-control"
+              placeholder="Sector 62"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Maximum Results</label>
+            <select name="limit" class="form-control">
+
+              <option value="10">10 Companies</option>
+              <option value="20">20 Companies</option>
+              <option value="50">50 Companies</option>
+              <option value="100">100 Companies</option>
+
+            </select>
+          </div>
+
+        </div>
+
+        <div class="toggle-row">
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="extractContacts"
+              checked
+            />
+            <span class="toggle-text">
+              📬 Extract Emails, Phones & Social Links
+            </span>
+          </label>
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="autoAudit"
+              checked
+            />
+            <span class="toggle-text">
+              🔬 Run Website Audit
+            </span>
+          </label>
+
+        </div>
+
+        <div class="toggle-row">
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="findDecisionMaker"
+              checked
+            />
+            <span class="toggle-text">
+              👤 Find Decision Makers
+            </span>
+          </label>
+
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              name="autoEmail"
+            />
+            <span class="toggle-text">
+              📧 Auto Outreach
+            </span>
+          </label>
+
+        </div>
+
+        <button class="btn btn-primary btn-full">
+
+          🚀 Discover Leads
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- Specific Company -->
+  <div class="card">
+
+    <div class="card-header">
+      <h3>🏢 Search Specific Company</h3>
+    </div>
+
+    <div class="form-body">
+
+      <form action="/search/company" method="POST">
+
+        <div class="form-group">
+
+          <label>Company Name *</label>
+
+          <input
+            type="text"
+            name="companyName"
+            class="form-control"
+            placeholder="Infosys"
+            required
+          />
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>City</label>
+
+            <input
+              type="text"
+              name="city"
+              class="form-control"
+              placeholder="Bangalore"
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Industry</label>
+
+            <input
+              type="text"
+              name="industry"
+              class="form-control"
+              placeholder="IT Services"
+            />
+
+          </div>
+
+        </div>
+
+        <div class="toggle-row">
+
+          <label class="toggle-label">
+
+            <input
+              type="checkbox"
+              name="extractContacts"
+              checked
+            />
+
+            <span class="toggle-text">
+
+              📬 Extract Contacts
+
+            </span>
+
+          </label>
+
+          <label class="toggle-label">
+
+            <input
+              type="checkbox"
+              name="autoAudit"
+              checked
+            />
+
+            <span class="toggle-text">
+
+              🔬 Run Audit
+
+            </span>
+
+          </label>
+
+        </div>
+
+        <button class="btn btn-secondary btn-full">
+
+          🔎 Search Company
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Workflow -->
+
+<div class="card mt-4">
+
+  <div class="card-header">
+
+    <h3>⚡ Discovery Workflow</h3>
+
+  </div>
+
+  <div class="how-steps">
+
+    <div class="how-step">
+
+      <div class="how-num">1</div>
+
+      <div class="how-icon">🌐</div>
+
+      <div class="how-text">
+
+        <strong>SerpAPI Search</strong>
+
+        <span>Discover companies using Google Search</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">2</div>
+
+      <div class="how-icon">🏢</div>
+
+      <div class="how-text">
+
+        <strong>Find Official Website</strong>
+
+        <span>Remove directories & keep company websites</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">3</div>
+
+      <div class="how-icon">📬</div>
+
+      <div class="how-text">
+
+        <strong>Extract Contacts</strong>
+
+        <span>Email, Phone, LinkedIn & Social Profiles</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">4</div>
+
+      <div class="how-icon">🔬</div>
+
+      <div class="how-text">
+
+        <strong>Website Audit</strong>
+
+        <span>SEO, Speed, Security & Accessibility</span>
+
+      </div>
+
+    </div>
+
+    <div class="how-arrow">→</div>
+
+    <div class="how-step">
+
+      <div class="how-num">5</div>
+
+      <div class="how-icon">💾</div>
+
+      <div class="how-text">
+
+        <strong>Save Lead</strong>
+
+        <span>Store lead, audit report & outreach history</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

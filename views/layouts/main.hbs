@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}} — LeadAudit</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/upgrade.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-text"> LeadAudit</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/dashboard" class="nav-item {{#if isDashboard}}active{{/if}}">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <div class="nav-divider">DISCOVER</div>
+      <a href="/search" class="nav-item {{#if isSearch}}active{{/if}}">
+        <span class="nav-icon">🔍</span> Search & Extract
+      </a>
+      <a href="#" class="nav-item" onclick="document.getElementById('scrapeModal').style.display='flex';return false;">
+        <span class="nav-icon">🌐</span> Bulk Scrape
+      </a>
+      <div class="nav-divider">MANAGE</div>
+      <a href="/leads" class="nav-item {{#if isLeads}}active{{/if}}">
+        <span class="nav-icon">👥</span> All Leads
+      </a>
+      <a href="/leads/new" class="nav-item">
+        <span class="nav-icon">➕</span> Add Manual
+      </a>
+    </nav>
+   
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <h1 class="page-title">{{title}}</h1>
+      <div class="topbar-actions">
+        <a href="/search" class="btn btn-primary btn-sm">🔍 New Search</a>
+        <a href="/leads/new" class="btn btn-ghost btn-sm">+ Add Lead</a>
+      </div>
+    </header>
+
+    <!-- Flash messages -->
+    {{#if flash.success}}<div class="alert alert-success">✅ {{flash.success}}</div>{{/if}}
+    {{#if flash.error}}<div class="alert alert-error">❌ {{flash.error}}</div>{{/if}}
+
+    <main class="content">
+      {{{body}}}
+    </main>
+  </div>
+
+  <!-- Scrape Modal -->
+  <div id="scrapeModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <h2>🌐 Bulk Lead Scrape (Justdial)</h2>
+      <form action="/leads/scrape" method="POST">
+        <div class="form-group">
+          <label>Industry</label>
+          <select name="industry" class="form-control">
+            <option value="e-commerce">E-commerce</option>
+            <option value="real-estate">Real Estate</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="logistics">Logistics</option>
+            <option value="fintech">FinTech</option>
+            <option value="it-services">IT Services</option>
+            <option value="d2c">D2C Brands</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="area" class="form-control" placeholder="e.g. Delhi, Mumbai" required />
+        </div>
+        <div class="form-group">
+          <label>Company Size</label>
+          <select name="companySize" class="form-control">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Start Scraping</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('scrapeModal').style.display='none'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

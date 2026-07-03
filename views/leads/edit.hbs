@@ -1,0 +1,72 @@
+<div class="card" style="max-width:680px;margin:0 auto;">
+  <div class="card-header"><h2>✏️ Edit Lead — {{lead.companyName}}</h2></div>
+  <form action="/leads/{{lead.id}}?_method=PUT" method="POST" class="form-body">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Company Name *</label>
+        <input type="text" name="companyName" class="form-control" value="{{lead.companyName}}" required />
+      </div>
+      <div class="form-group">
+        <label>Company URL *</label>
+        <input type="url" name="companyUrl" class="form-control" value="{{lead.companyUrl}}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Decision Maker</label>
+        <input type="text" name="decisionMaker" class="form-control" value="{{lead.decisionMaker}}" />
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" name="decisionTitle" class="form-control" value="{{lead.decisionTitle}}" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{lead.email}}" />
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" name="phone" class="form-control" value="{{lead.phone}}" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Industry</label>
+        <input type="text" name="industry" class="form-control" value="{{lead.industry}}" />
+      </div>
+      <div class="form-group">
+        <label>Area</label>
+        <input type="text" name="area" class="form-control" value="{{lead.area}}" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status" class="form-control">
+        <option value="scraped"    {{#ifEqual lead.status 'scraped'}}selected{{/ifEqual}}>scraped</option>
+        <option value="auditing"   {{#ifEqual lead.status 'auditing'}}selected{{/ifEqual}}>auditing</option>
+        <option value="audited"    {{#ifEqual lead.status 'audited'}}selected{{/ifEqual}}>audited</option>
+        <option value="emailed"    {{#ifEqual lead.status 'emailed'}}selected{{/ifEqual}}>emailed</option>
+        <option value="clicked"    {{#ifEqual lead.status 'clicked'}}selected{{/ifEqual}}>clicked</option>
+        <option value="converted"  {{#ifEqual lead.status 'converted'}}selected{{/ifEqual}}>converted</option>
+        <option value="dead"       {{#ifEqual lead.status 'dead'}}selected{{/ifEqual}}>dead</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea name="notes" class="form-control" rows="3">{{lead.notes}}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="/leads/{{lead.id}}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
